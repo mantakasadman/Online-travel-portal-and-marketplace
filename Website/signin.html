@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Authentic Baazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://scontent.fcgp3-2.fna.fbcdn.net/v/t39.30808-6/725457657_122122322013245640_823293496215993798_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=p526x296&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=9XUTA_hYkUkQ7kNvwG1D2lT&_nc_oc=AdpF17sTg82fKGXG17cq840A_7o17WfE4BN9ZDlPUQh47gzVbQ5WY0iOB17yYL_lqdo&_nc_zt=23&_nc_ht=scontent.fcgp3-2.fna&_nc_gid=Y4ZVBZsFAFo0gCHoZgf4uQ&_nc_ss=7b2a8&oh=00_AQBS17RLKsAhi12SNrNaJFh3S0qmjm3UHXjvg1FxImjdhA&oe=6A54682D">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#FF6F00',
+                        dark: '#1B1B1B',
+                        light: '#F9FAFB',
+                        earth: '#8D6E63'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-field {
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #2E7D32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+        }
+
+        .login-btn {
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #1B5E20;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .fb-profile-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: 3px solid rgba(255,255,255,0.8);
+        }
+
+        .fb-profile-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .password-toggle {
+            transition: all 0.2s ease;
+        }
+
+        .password-toggle:hover {
+            background-color: #f3f4f6;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .floating-label {
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus + .floating-label,
+        .input-field:not(:placeholder-shown) + .floating-label {
+            transform: translateY(-25px) scale(0.85);
+            color: #2E7D32;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <!-- Logo Section -->
+        <div class="text-center mb-8 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="fb-profile-logo mx-auto mb-4">
+                <img src="https://scontent.fcgp3-1.fna.fbcdn.net/v/t39.30808-6/754235250_122126355567245640_6091940713433972861_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5xJlGeHw8toQ7kNvwEwT9KJ&_nc_oc=AdprJqMSRhtyk4XUA89PmvMG34Apw4SkmHuiQLP-HxAr_hpLJrgfuQGDfSalW7zXykg&_nc_zt=23&_nc_ht=scontent.fcgp3-1.fna&_nc_gid=lBfYgHwPSPG1V2N7OIya_w&_nc_ss=7b2a8&oh=00_AQCRWG8e9IcedwBPeWYSbUIYF7nQHm5Xth67pZb7m-7wdw&oe=6A66E23A" alt="Authentic Baazar Logo">
+            </div>
+            <h1 class="text-2xl font-bold">
+                <span class="text-secondary">Authentic</span><span class="text-primary">Baazar</span>
+            </h1>
+            <p class="text-gray-500 text-sm mt-1">Sign In</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="glass-card rounded-2xl p-8 fade-in-up" style="animation-delay: 0.2s;">
+            <p class="text-gray-500 text-sm mb-6">Sign in your account</p>
+
+            <!-- Error Message -->
+            <div id="error-message" class="hidden bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg mb-4 text-sm flex items-center gap-2">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="error-text">Invalid username or password</span>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <!-- Username Field -->
+                <div class="mb-4 relative">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-user text-gray-400"></i>
+                        </div>
+                        <input type="text" 
+                               id="username" 
+                               placeholder="Enter username"
+                               class="input-field w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary bg-white"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="mb-6 relative">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400"></i>
+                        </div>
+                        <input type="password" 
+                               id="password" 
+                               placeholder="Enter password"
+                               class="input-field w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary bg-white"
+                               required>
+                        <button type="button" 
+                                onclick="togglePassword()" 
+                                class="password-toggle absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600">
+                            <i id="password-icon" class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between mb-6 text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary">
+                        <span class="text-gray-600">Remember me</span>
+                    </label>
+                    <a href="#" class="text-primary hover:text-green-700 font-medium">Forgot password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" 
+                        class="login-btn w-full bg-primary text-white py-3 rounded-lg font-semibold text-lg flex items-center justify-center gap-2">
+                    <span id="btn-text">Sign In</span>
+                    <i id="btn-icon" class="fas fa-sign-in-alt"></i>
+                    <!-- Loading Spinner -->
+                    <svg id="btn-spinner" class="animate-spin hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center mt-6 fade-in-up" style="animation-delay: 0.3s;">
+            <a href="index.html" class="inline-flex items-center gap-2 text-gray-500 hover:text-primary transition">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Website</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8 text-gray-400 text-sm fade-in-up" style="animation-delay: 0.4s;">
+            <p>&copy; 2026 Authentic Baazar. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('password-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.classList.remove('fa-eye');
+                passwordIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.classList.remove('fa-eye-slash');
+                passwordIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Handle Login
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            const btnSpinner = document.getElementById('btn-spinner');
+
+            // Show loading state
+            btnText.textContent = 'Signing in...';
+            btnIcon.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
+
+            // Validate credentials
+            setTimeout(() => {
+                if (username === 'Admin' && password === 'admin#0987') {
+                    // Success - redirect to allorders.html
+                    window.location.href = 'ordersdata.html';
+                } else {
+                    // Show error
+                    errorMessage.classList.remove('hidden');
+                    errorText.textContent = 'Invalid username or password';
+                    
+                    // Add shake animation
+                    const form = document.getElementById('login-form');
+                    form.classList.add('shake');
+                    setTimeout(() => {
+                        form.classList.remove('shake');
+                    }, 500);
+                    
+                    // Reset button
+                    btnText.textContent = 'Sign In';
+                    btnIcon.classList.remove('hidden');
+                    btnSpinner.classList.add('hidden');
+                }
+            }, 1000);
+        }
+
+        // Hide error when typing
+        document.getElementById('username').addEventListener('input', function() {
+            document.getElementById('error-message').classList.add('hidden');
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            document.getElementById('error-message').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

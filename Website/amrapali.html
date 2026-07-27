@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমরুপালি আম | Authentic Baazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://scontent.fcgp3-2.fna.fbcdn.net/v/t39.30808-6/725457657_122122322013245640_823293496215993798_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=l4yS_L0kixkQ7kNvwEha2xF&_nc_oc=Adq5C5huLAKB6ThfGw5MPhPBdDD2ePCCVXUtksm2SFlF74Wg4BprL4ffDTlAyIlnRqU&_nc_zt=23&_nc_ht=scontent.fcgp3-2.fna&_nc_gid=UpKj3EhjlmLADpTcZUF98g&_nc_ss=7b2a8&oh=00_Af-mO8L5xsnX775ii2Gdg23iW0CquR1B-FEOOML5qTox8w&oe=6A45AF6D">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#FF6F00',
+                        dark: '#1B1B1B',
+                        light: '#F9FAFB',
+                        earth: '#8D6E63'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .btn-primary { background-color: #2E7D32; color: white; transition: all 0.3s ease; }
+        .btn-primary:hover { background-color: #1B5E20; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3); }
+        .btn-secondary { background-color: #FF6F00; color: white; }
+        .btn-secondary:hover { background-color: #E65100; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 111, 0, 0.3); }
+        .fb-profile-logo { width: 50px; height: 50px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border: 2px solid rgba(255,255,255,0.8); }
+        .fb-profile-logo img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Cart Sidebar Styles */
+        .cart-sidebar { transform: translateX(100%); transition: transform 0.3s ease; position: fixed; top: 0; right: 0; height: 100vh; width: 100%; max-width: 400px; background: white; z-index: 50; box-shadow: -5px 0 25px rgba(0,0,0,0.15); display: flex; flex-direction: column; }
+        .cart-sidebar.open { transform: translateX(0); }
+        .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 40; }
+        .cart-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .cart-toast { position: fixed; bottom: 20px; right: 20px; background: #1B1B1B; color: white; padding: 12px 24px; border-radius: 12px; z-index: 60; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: translateY(100px); opacity: 0; transition: all 0.3s ease; }
+        .cart-toast.show { transform: translateY(0); opacity: 1; }
+       
+        @keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-item { display: flex; align-items: center; gap: 8px; padding: 0 30px; white-space: nowrap; color: #FFFFFF; font-weight: 600; font-size: 14px; }
+        .marquee-icon { color: #FFE0B2; }
+        .marquee-discount { background: #FFE0B2; color: #FF6F00; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-left: 5px; }
+    </style>
+</head>
+<body class="text-gray-700 antialiased">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 glass-nav">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="fb-profile-logo">
+                        <img src="https://scontent.fcgp3-1.fna.fbcdn.net/v/t39.30808-6/754235250_122126355567245640_6091940713433972861_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5xJlGeHw8toQ7kNvwEwT9KJ&_nc_oc=AdprJqMSRhtyk4XUA89PmvMG34Apw4SkmHuiQLP-HxAr_hpLJrgfuQGDfSalW7zXykg&_nc_zt=23&_nc_ht=scontent.fcgp3-1.fna&_nc_gid=lBfYgHwPSPG1V2N7OIya_w&_nc_ss=7b2a8&oh=00_AQCRWG8e9IcedwBPeWYSbUIYF7nQHm5Xth67pZb7m-7wdw&oe=6A66E23A" alt="Aamer Bazar Logo">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold"><span class="text-primary">Authentic</span><span class="text-secondary">Baazar</span></span>
+                        <span class="text-[10px] text-gray-400">স্বাদ এবং মানের নিশ্চয়তা</span>
+                    </div>
+                </a>
+                <div class="hidden md:flex flex-1 mx-10">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Search..." class="w-full border rounded-full py-3 px-5 focus:outline-none focus:border-primary">
+                        <button class="absolute right-2 top-2 bg-primary text-white px-4 py-1.5 rounded-full text-sm">Search</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6 text-gray-600">
+                    <a href="#" class="relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-2 -right-2 bg-secondary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                    </a>
+                    <button class="md:hidden" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full z-40 border-t">
+        <div class="p-4 flex flex-col gap-4">
+            <a href="index.html" class="block py-2">Shop</a>
+            <a href="#best-selling" class="block py-2">Best Selling</a>
+            <a href="trackorder.html" class="block py-2">Track Order</a>
+        </div>
+    </div>
+
+
+
+    <!-- Product Details Section -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Product Image -->
+                <div class="bg-gray-50 p-8 flex items-center justify-center relative">
+                    <img src="https://nistha.com.bd/wp-content/uploads/2025/06/Am-rupali-5.webp" alt="amrapali" class="w-full h-64 md:h-80 object-contain rounded-xl">
+                    <span class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">-7% OFF</span>
+                </div>
+
+                <!-- Product Details -->
+                <div class="p-6 md:p-8 flex flex-col justify-center">
+                    <div class="mb-2"><span class="bg-green-100 text-primary text-xs font-bold px-2 py-1 rounded">Premium Quality</span></div>
+                    <h1 class="text-2xl md:text-3xl font-bold mb-2">আমরুপালি আম</h1>
+                    
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-gray-400 text-xs">(4.5)</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-2xl font-bold text-secondary">৳ 1,800</span>
+                        <span class="text-gray-400 text-sm line-through">৳ 1,950</span>
+                    </div>
+
+                    <hr class="border-gray-100 mb-4">
+
+                    <!-- Weight Options -->
+                    <div class="mb-4">
+                        <label class="text-sm font-semibold text-gray-600 mb-2 block">Select Weight</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="weight" value="12kg" data-price="1800" checked class="peer sr-only">
+                                <div class="border-2 border-primary bg-green-50 rounded-xl p-3 text-center peer-checked:bg-primary peer-checked:text-white">
+                                    <p class="font-bold">12 kg</p>
+                                    <p class="text-xs">৳ 1,800</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="weight" value="24kg" data-price="3600" class="peer sr-only">
+                                <div class="border-2 border-gray-200 bg-gray-50 rounded-xl p-3 text-center peer-checked:bg-primary peer-checked:text-white">
+                                    <p class="font-bold">24 kg</p>
+                                    <p class="text-xs">৳ 3,600</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Controls -->
+                    <div class="flex flex-col gap-4">
+                        <label class="text-sm font-semibold text-gray-600">Select Quantity</label>
+                        <div class="flex items-center gap-4">
+                            <button onclick="changeQty(-1)" class="w-10 h-10 rounded-full border flex items-center justify-center hover:bg-gray-50"><i class="fas fa-minus"></i></button>
+                            <span id="qty-display" class="text-xl font-bold w-8 text-center">1</span>
+                            <button onclick="changeQty(1)" class="w-10 h-10 rounded-full border flex items-center justify-center hover:bg-gray-50"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <input type="hidden" id="selected-variant-amrapali" value="12kg|1700|1550">
+                        <button onclick="addToCartVariant('amrapali')" class="w-full bg-secondary text-white py-3 rounded-xl font-semibold hover:bg-orange-600 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-shopping-bag"></i> Order Now
+                        </button>
+                    </div>
+                </div> 
+            </div>
+
+                        <div class="p-6 md:p-8 flex flex-col justify-center">
+                                    <p class="font-bold">আমরুপালি আম — ফলের রাজ্যে এক অপ্রতিদ্বন্দ্বী নাম</p>
+                                        <p class="text-gray-500 text-sm mb-4">প্রাচীন বৈশালী রাজ্যের বিখ্যাত নর্তকী আম্রপালির নামে নামকরণ করা এই আমটি আজ বাংলাদেশের আম জগতে এক নতুন ইতিহাস তৈরি করেছে। ১৯৭৮ সালে ভারতের বিজ্ঞানীরা দশেহরি ও নিলাম — এই দুটি সেরা জাতের সংকরায়নের মাধ্যমে আমরুপালি উদ্ভাবন করেন। ১৯৮৪ সালে এই অসাধারণ জাতটি বাংলাদেশে আসে এবং অল্প সময়ের মধ্যেই দেশের সবচেয়ে জনপ্রিয় ও সর্বাধিক চাষকৃত আমে পরিণত হয়।</p>
+
+                                        <p class="font-bold">বাংলাদেশের সর্বোচ্চ মিষ্টতার আম</p>
+                                        <p class="text-gray-500 text-sm mb-4">আমের মিষ্টতা পরিমাপ করা হয় ব্রিক্স স্কেলে। আমরুপালি আমের মিষ্টতার মাত্রা প্রায় ২৬%, যা বাংলাদেশের সব আমের মধ্যে সর্বোচ্চ — ল্যাংড়া বা হিমসাগরের চেয়েও বেশি। একবার খেলেই বুঝতে পারবেন কেন এটি 'আমের বাজার'-এর বেস্টসেলার।</p>
+
+                                        <p class="font-bold">অন্য আমের তুলনায় যা আলাদা</p>
+                                        <p class="text-gray-500 text-sm mb-4">আমরুপালির সবচেয়ে বড় সুবিধা হলো এটি প্রতি বছর ফল দেয়। অন্য উন্নত জাতের আমগাছ এক বছর ফলে, পরের বছর ফলে না — কিন্তু আমরুপালি ব্যতিক্রম। এ ছাড়া এতে রয়েছে অন্যান্য বাণিজ্যিক জাতের তুলনায় প্রায় ২.৫ থেকে ৩ গুণ বেশি বিটা ক্যারোটিন, যা চোখ ও ত্বকের স্বাস্থ্যের জন্য অত্যন্ত উপকারী। শাঁস সম্পূর্ণ আঁশহীন ও মসৃণ — তাই শিশু থেকে বয়স্ক, সবার জন্য আদর্শ।</p>
+
+                                        <p class="font-bold">পুষ্টিগুণে ভরপুর</p>
+                                        <p class="text-gray-500 text-sm mb-4">আমরুপালিতে রয়েছে প্রচুর ভিটামিন সি, পটাশিয়াম, আয়রন এবং অ্যান্টিঅক্সিডেন্ট। নিয়মিত আম খেলে রোগ প্রতিরোধ ক্ষমতা বাড়ে, ত্বক উজ্জ্বল হয়, হজমশক্তি উন্নত হয় এবং হৃদরোগের ঝুঁকি কমে। সুস্বাদু হওয়ার পাশাপাশি এটি একটি পুষ্টিকর ও স্বাস্থ্যকর ফল।</p>
+                                            <a href="https://www.teachers.gov.bd/blog/details/796517" class="hover:text-primary transition" style="color: red;">আম্রপালি আম ও তার বৈশিষ্ট্য ↗</a>
+
+                                        <p class="font-bold">'আমের বাজার'-এর প্রতিশ্রুতি</p>
+                                        <p class="text-gray-500 text-sm mb-4">আমরা প্রতিটি আমরুপালি সরাসরি বিশ্বস্ত বাগান থেকে সংগ্রহ করি। কোনো কৃত্রিম পাকানো নেই, কোনো ফরমালিন বা ক্ষতিকর রাসায়নিক নেই — শুধুই প্রকৃতির সেরা রঙ, গন্ধ ও স্বাদ। স্টক সীমিত থাকে, তাই প্রতি মৌসুমেই আগেভাগে অর্ডার করার পরামর্শ দিই। এই মৌসুমের সেরা আমরুপালি উপভোগ করতে এখনই অর্ডার করুন</p>
+                                        
+                        </div>
+                </div>
+        </div>
+    </div>
+    
+
+    <!-- Cart Overlay & Sidebar -->
+    <div id="cart-overlay" onclick="toggleCart()" class="cart-overlay"></div>
+    
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="p-4 border-b flex items-center justify-between bg-gray-50">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+                <i class="fas fa-shopping-basket text-primary"></i> Your Cart
+                <span id="cart-count" class="bg-primary text-white text-xs px-2 py-0.5 rounded-full">0</span>
+            </h2>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-red-500 w-10 h-10 flex items-center justify-center rounded-full"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4">
+            <div id="cart-empty" class="text-center py-10">
+                <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300 text-3xl"><i class="fas fa-shopping-bag"></i></div>
+                <h3 class="text-lg font-semibold text-gray-700">Your cart is empty</h3>
+                <p class="text-sm text-gray-400 mt-1">Add items to start shopping</p>
+            </div>
+        </div>
+        
+        <div id="cart-footer" class="p-4 border-t bg-gray-50 hidden">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-500">Subtotal</span>
+                <span class="font-bold text-lg">৳<span id="cart-subtotal">0</span></span>
+            </div>
+            <div class="flex justify-between items-center mb-4 pt-2 border-t">
+                <span class="font-bold text-lg">Total</span>
+                <span class="text-primary font-bold text-2xl">৳<span id="cart-total">0</span></span>
+            </div>
+            <a href="checkout.html" class="block w-full bg-primary text-white text-center py-3 rounded-xl font-bold hover:bg-green-800">Proceed to Checkout</a>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="cart-toast" class="cart-toast">
+        <i class="fas fa-check-circle text-green-400 mr-2"></i>
+        <span id="toast-message">Added to cart!</span>
+    </div>
+
+<script>
+    // ===== PRODUCT DATA =====
+    const currentProduct = {
+        id: "amrapali",
+        name: "আমরুপালি আম",
+        price: 1800,
+        originalPrice: 1950,
+        unit: "12kg",
+        image: "https://nistha.com.bd/wp-content/uploads/2025/06/Am-rupali-5.webp"
+    };
+
+    // Price map for each variant
+    const variantPrices = {
+        "12kg": { price: 1550, original: 1700 },
+        "24kg": { price: 3600, original: 3900 }
+    };
+
+    // ===== STATE =====
+    let cart = JSON.parse(localStorage.getItem('aamerbazarCart')) || []; // ✅ Same key as other pages
+    let productQty = 1;
+
+    // ===== INITIALIZE =====
+    document.addEventListener('DOMContentLoaded', function () {
+        updateCartBadge();
+        updateQtyDisplay();
+
+        // ✅ Fixed: update price, original price display AND currentProduct on radio change
+        document.querySelectorAll('input[name="weight"]').forEach(radio => {
+            radio.addEventListener('change', function () {
+                const selected = variantPrices[this.value];
+                if (!selected) return;
+
+                currentProduct.price = selected.price;
+                currentProduct.originalPrice = selected.original;
+                currentProduct.unit = this.value;
+
+                // Update the visible price display
+                const priceEl = document.querySelector('.text-secondary.text-2xl');
+                const originalEl = document.querySelector('.line-through');
+                if (priceEl) priceEl.textContent = `৳ ${selected.price.toLocaleString()}`;
+                if (originalEl) originalEl.textContent = `৳ ${selected.original.toLocaleString()}`;
+            });
+        });
+    });
+
+    function changeQty(change) {
+        if (change === -1 && productQty > 1) {
+            productQty--;
+        } else if (change === 1) {
+            productQty++;
+        }
+        updateQtyDisplay();
+    }
+
+    function updateQtyDisplay() {
+        const qtyEl = document.getElementById('qty-display');
+        if (qtyEl) qtyEl.innerText = productQty;
+    }
+
+    function addToCartVariant(productId) {
+        // ✅ Use cartItemId pattern so same product different sizes = separate entries
+        const cartItemId = `${currentProduct.id}-${currentProduct.unit}`;
+        const existingItem = cart.find(item => item.cartItemId === cartItemId);
+
+        if (existingItem) {
+            existingItem.quantity += productQty;
+        } else {
+            cart.push({
+                cartItemId: cartItemId,
+                id: currentProduct.id,
+                name: currentProduct.name,
+                variant: currentProduct.unit,
+                price: currentProduct.price,
+                originalPrice: currentProduct.originalPrice,
+                image: currentProduct.image,
+                quantity: productQty
+            });
+        }
+
+        saveCart();
+        updateCartBadge();
+        renderCartSidebar();
+        toggleCart(true);
+        showNotification(`${productQty} × ${currentProduct.unit} added to cart!`);
+
+        productQty = 1;
+        updateQtyDisplay();
+    }
+
+    function saveCart() {
+        localStorage.setItem('aamerbazarCart', JSON.stringify(cart));
+    }
+
+    function updateCartBadge() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById('cart-badge');
+        if (badge) {
+            if (totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+        const cartCount = document.getElementById('cart-count');
+        if (cartCount) cartCount.innerText = totalItems;
+    }
+
+    function toggleCart(forceOpen = null) {
+        const sidebar = document.getElementById('cart-sidebar');
+        const overlay = document.getElementById('cart-overlay');
+        if (!sidebar || !overlay) return;
+
+        const isOpen = sidebar.classList.contains('open');
+        const shouldOpen = forceOpen !== null ? forceOpen : !isOpen;
+
+        if (shouldOpen) {
+            sidebar.classList.add('open');
+            overlay.classList.add('active');
+            renderCartSidebar();
+        } else {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+    }
+
+    function renderCartSidebar() {
+        const container = document.getElementById('cart-items-container');
+        const cartFooter = document.getElementById('cart-footer');
+        const subtotalEl = document.getElementById('cart-subtotal');
+        const totalEl = document.getElementById('cart-total');
+
+        if (!container) return;
+
+        let html = '';
+        let totalPrice = 0;
+
+        if (cart.length === 0) {
+            html = `
+                <div class="text-center py-10">
+                    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300 text-3xl">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-700">Your cart is empty</h3>
+                    <p class="text-sm text-gray-400 mt-1">Add items to start shopping</p>
+                </div>`;
+            if (cartFooter) cartFooter.classList.add('hidden');
+        } else {
+            // ✅ Use cartItemId for remove, quantity for display
+            cart.forEach((item) => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+
+                html += `
+                <div class="flex gap-4 mb-4 border-b pb-4">
+                    <img src="${item.image}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-sm text-gray-800">${item.name}</h4>
+                        <p class="text-xs text-gray-500">${item.variant}</p>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-xs">Qty: ${item.quantity}</span>
+                            <span class="font-bold text-primary">৳ ${itemTotal.toLocaleString()}</span>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart('${item.cartItemId}')" class="text-red-400 hover:text-red-600 text-sm self-start">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>`;
+            });
+
+            if (cartFooter) cartFooter.classList.remove('hidden');
+        }
+
+        container.innerHTML = html;
+        if (subtotalEl) subtotalEl.innerText = totalPrice.toLocaleString();
+        if (totalEl) totalEl.innerText = totalPrice.toLocaleString();
+    }
+
+    // ✅ Fixed: use cartItemId not index
+    window.removeFromCart = function (cartItemId) {
+        cart = cart.filter(item => item.cartItemId !== cartItemId);
+        saveCart();
+        updateCartBadge();
+        renderCartSidebar();
+    };
+
+    function showNotification(message) {
+        let toast = document.getElementById('cart-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'cart-toast';
+            toast.className = 'cart-toast';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<i class="fas fa-check-circle text-green-400 mr-2"></i><span>${message}</span>`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        if (menu) menu.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

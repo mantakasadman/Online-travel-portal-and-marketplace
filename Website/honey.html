@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentic Baazar | Honey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://scontent.fcgp3-1.fna.fbcdn.net/v/t39.30808-6/754235250_122126355567245640_6091940713433972861_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5xJlGeHw8toQ7kNvwEwT9KJ&_nc_oc=AdprJqMSRhtyk4XUA89PmvMG34Apw4SkmHuiQLP-HxAr_hpLJrgfuQGDfSalW7zXykg&_nc_zt=23&_nc_ht=scontent.fcgp3-1.fna&_nc_gid=lBfYgHwPSPG1V2N7OIya_w&_nc_ss=7b2a8&oh=00_AQCRWG8e9IcedwBPeWYSbUIYF7nQHm5Xth67pZb7m-7wdw&oe=6A66E23A">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#2E7D32', secondary: '#FF6F00', dark: '#1B1B1B', light: '#F9FAFB', earth: '#8D6E63' },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --hero-min-height: 500px;
+            --marquee-speed: 20s;
+            --marquee-bg: #FF6F00;
+            --marquee-fg: #FFFFFF;
+            --marquee-accent: #FFE0B2;
+        }
+        .hero-section { min-height: var(--hero-min-height); overflow: hidden; position: relative; width: 100%; }
+        .hero-bg { position: absolute; inset: 0; z-index: 0; }
+        .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(46,125,50,0.3) 100%); z-index: 1; }
+        .hero-content { position: relative; z-index: 10; min-height: var(--hero-min-height); display: flex; align-items: center; }
+        @media (max-width: 767px) {
+            .hero-section, .hero-content { min-height: 45vh !important; max-height: 45vh !important; }
+            .hero-content .container { padding-top: 20px; padding-bottom: 20px; }
+        }
+
+       
+        .marquee-strip { background: var(--marquee-bg); overflow: hidden; position: relative; padding: 12px 0; }
+        .marquee-strip::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, var(--marquee-bg) 0%, transparent 10%, transparent 90%, var(--marquee-bg) 100%); z-index: 2; pointer-events: none; }
+        .marquee-content { display: flex; animation: marquee-scroll var(--marquee-speed) linear infinite; width: max-content; }
+        .marquee-content:hover { animation-play-state: paused; }
+        @keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-item { display: flex; align-items: center; gap: 8px; padding: 0 30px; white-space: nowrap; color: var(--marquee-fg); font-weight: 600; font-size: 14px; }
+        .marquee-icon { color: var(--marquee-accent); font-size: 16px; }
+        .marquee-discount { background: var(--marquee-accent); color: var(--marquee-bg); padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-left: 5px; }
+        .marquee-dot { color: var(--marquee-accent); margin: 0 10px; }
+
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .text-gradient-orange-green { background: linear-gradient(90deg, #f67010 0%, #f3dc0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .text-gradient-green-white  { background: linear-gradient(90deg, #37923c 0%, #75bc37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .text-gradient-orange-white { background: linear-gradient(90deg, #fd7812 0%, #eedb07 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .fb-profile-logo { width: 50px; height: 50px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border: 2px solid rgba(255,255,255,0.8); }
+        .fb-profile-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+       
+        .category-bar { padding: 6px 8px; background-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-top: 8px; text-align: center; }
+        .cat-single-bar { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding: 4px; max-width: 100%; margin: 0 auto; scrollbar-width: none; }
+        .cat-single-bar::-webkit-scrollbar { display: none; }
+        .cat-item { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; padding: 5px 8px; border: 1px solid #eee; border-radius: 8px; background-color: #fff; min-width: 56px; transition: all 0.2s ease; flex-shrink: 0; }
+        .cat-item:hover { background-color: #FFF8F0; border-color: #ff9800; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .cat-item:hover .cat-name { color: #ff9800; }
+        .cat-img { width: 32px; height: 32px; object-fit: contain; margin-bottom: 3px; display: block; }
+        .cat-name { font-size: 10px; font-weight: 600; color: #333; white-space: nowrap; }
+        @media (max-width: 480px) {
+            .category-bar { padding: 5px 6px; }
+            .cat-single-bar { gap: 5px; justify-content: center; flex-wrap: wrap; }
+            .cat-item { min-width: 48px; padding: 4px 6px; }
+            .cat-img { width: 26px; height: 26px; }
+            .cat-name { font-size: 9px; }
+        }
+
+        .search-wrap { position: relative; width: 100%; }
+        .search-clear-x { display: none; position: absolute; right: 90px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 13px; padding: 4px 6px; line-height: 1; }
+        .search-clear-x:hover { color: #374151; }
+        .search-clear-x.show { display: block; }
+        #search-results-banner { display: none; background: #f0fdf4; border-bottom: 1px solid #bbf7d0; padding: 10px 20px; font-size: 14px; color: #166534; align-items: center; gap: 8px; }
+        #search-results-banner.active { display: flex; }
+        .product-card-wrapper.hidden-card { display: none; }
+        #no-results-msg { display: none; grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #9ca3af; }
+        #no-results-msg.active { display: block; }
+
+        /* ══ WISHLIST ══ */
+        .wishlist-wrapper { position: relative; }
+        .heart-has-items { animation: heartbeat 1.4s ease-in-out infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.15); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 56% { transform: scale(1); } }
+        #wishlist-dropdown { position: absolute; top: calc(100% + 14px); right: -10px; width: 320px; background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.08); z-index: 200; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.97); transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s; }
+        #wishlist-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        #wishlist-dropdown::before { content: ''; position: absolute; top: -7px; right: 18px; width: 14px; height: 14px; background: #fff; border-top: 1px solid rgba(0,0,0,0.06); border-left: 1px solid rgba(0,0,0,0.06); transform: rotate(45deg); }
+        .wishlist-header { background: linear-gradient(135deg, #2E7D32 0%, #388E3C 100%); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+        .wishlist-header h3 { color: #fff; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+        .wishlist-header .wl-count-badge { background: #FF6F00; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
+        .wl-clear-btn { background: rgba(255,255,255,0.18); border: none; color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 20px; cursor: pointer; transition: background 0.2s; }
+        .wl-clear-btn:hover { background: rgba(255,255,255,0.3); }
+        .wl-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9ca3af; padding: 10px 16px 4px; }
+        .wl-recommend-list { padding: 0 10px 6px; display: flex; flex-direction: column; gap: 4px; }
+        .wl-rec-item { display: flex; align-items: center; gap: 12px; padding: 9px 8px; border-radius: 10px; cursor: pointer; text-decoration: none; transition: background 0.18s; border: 1px solid transparent; }
+        .wl-rec-item:hover { background: #f0fdf4; border-color: #bbf7d0; }
+        .wl-rec-img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid #e5e7eb; }
+        .wl-rec-info { flex: 1; min-width: 0; }
+        .wl-rec-name { font-size: 13px; font-weight: 600; color: #1B1B1B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wl-rec-sub { font-size: 11px; color: #6b7280; margin-top: 1px; }
+        .wl-rec-price { font-size: 13px; font-weight: 700; color: #2E7D32; flex-shrink: 0; }
+        .wl-rec-badge { font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px; margin-left: 5px; }
+        .wl-rec-badge.hot { background: #fee2e2; color: #dc2626; }
+        .wl-rec-badge.new { background: #e0f2fe; color: #0369a1; }
+        .wl-rec-badge.sale { background: #fef3c7; color: #d97706; }
+        .wl-saved-list { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 4px; max-height: 280px; overflow-y: auto; }
+        .wl-saved-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: #fafafa; border: 1px solid #f3f4f6; }
+        .wl-saved-img { width: 36px; height: 36px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
+        .wl-saved-name { flex: 1; font-size: 12px; font-weight: 600; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wl-saved-remove { background: none; border: none; color: #d1d5db; cursor: pointer; padding: 2px 5px; font-size: 12px; line-height: 1; border-radius: 4px; transition: color 0.15s; }
+        .wl-saved-remove:hover { color: #ef4444; }
+        .wl-empty { padding: 24px 16px; text-align: center; color: #9ca3af; }
+        .wl-empty i { font-size: 32px; color: #fca5a5; margin-bottom: 8px; display: block; }
+        .wl-empty p { font-size: 13px; }
+        .wl-footer { border-top: 1px solid #f3f4f6; padding: 10px 16px; }
+        .wl-shop-btn { display: block; width: 100%; text-align: center; background: linear-gradient(135deg, #FF6F00, #FF8F00); color: #fff; font-size: 13px; font-weight: 600; padding: 10px; border-radius: 10px; text-decoration: none; transition: opacity 0.2s; }
+        .wl-shop-btn:hover { opacity: 0.9; }
+        .card-heart-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.9); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); transition: transform 0.2s, background 0.2s; z-index: 5; }
+        .card-heart-btn:hover { transform: scale(1.15); background: #fff; }
+        .card-heart-btn i { font-size: 14px; color: #d1d5db; transition: color 0.2s; }
+        .card-heart-btn.wishlisted i { color: #ef4444; }
+        .card-heart-btn.pop { animation: heartPop 0.35s ease; }
+        @keyframes heartPop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 70% { transform: scale(0.9); } 100% { transform: scale(1); } }
+        @media (max-width: 480px) { #wishlist-dropdown { right: -50px; width: 290px; } }
+    </style>
+</head>
+<body class="text-gray-700 antialiased">
+
+
+
+<header class="sticky top-0 z-50 glass-nav transition-all duration-300" id="navbar">
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="fb-profile-logo">
+                    <img src="https://scontent.fcgp3-1.fna.fbcdn.net/v/t39.30808-6/754235250_122126355567245640_6091940713433972861_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5xJlGeHw8toQ7kNvwEwT9KJ&_nc_oc=AdprJqMSRhtyk4XUA89PmvMG34Apw4SkmHuiQLP-HxAr_hpLJrgfuQGDfSalW7zXykg&_nc_zt=23&_nc_ht=scontent.fcgp3-1.fna&_nc_gid=lBfYgHwPSPG1V2N7OIya_w&_nc_ss=7b2a8&oh=00_AQCRWG8e9IcedwBPeWYSbUIYF7nQHm5Xth67pZb7m-7wdw&oe=6A66E23A" alt="Logo">
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold leading-tight"><span class="text-primary">Authentic</span><span class="text-secondary">Baazar</span></span>
+                    <span class="text-[10px] text-gray-400 font-medium tracking-wider uppercase">স্বাদ এবং মানের নিশ্চয়তা</span>
+                </div>
+            </a>
+
+
+            <div class="hidden md:flex flex-1 mx-10">
+                <div class="search-wrap">
+                    <input type="text" id="search-input" placeholder="Search honey, spices, organic..."
+                        class="w-full border border-gray-200 rounded-full py-3 px-5 pr-28 focus:outline-none focus:border-primary shadow-sm"
+                        oninput="onSearchType(this)" onkeydown="if(event.key==='Enter') runSearch()">
+                    <button class="search-clear-x" id="desktop-clear" onclick="clearSearch()" title="Clear"><i class="fas fa-times"></i></button>
+                    <button onclick="runSearch()" class="absolute right-2 top-2 bg-primary text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-green-800 transition">Search</button>
+                </div>
+            </div>
+
+
+            <div class="flex items-center gap-6 text-gray-600">
+                <a href="signin.html" class="hidden md:block hover:text-primary transition"><i class="far fa-user text-lg"></i></a>
+
+                <div class="wishlist-wrapper" id="wishlist-wrapper">
+                    <button id="heart-btn" class="hover:text-red-500 transition relative" onclick="toggleWishlistDropdown(event)" aria-label="Wishlist">
+                        <i class="far fa-heart text-lg" id="heart-icon"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full items-center justify-center hidden" id="wishlist-badge">0</span>
+                    </button>
+                    <div id="wishlist-dropdown" role="dialog" aria-label="Wishlist">
+                        <div class="wishlist-header">
+                            <h3><i class="fas fa-heart"></i> Wishlist & Picks <span class="wl-count-badge" id="wl-header-count">0</span></h3>
+                            <button class="wl-clear-btn" onclick="clearWishlist()">Clear all</button>
+                        </div>
+                        <div id="wl-saved-section">
+                            <div class="wl-section-label">💾 Your Saved Items</div>
+                            <div class="wl-saved-list" id="wl-saved-list"></div>
+                        </div>
+                        <div id="wl-empty-state" class="wl-empty" style="display:none;">
+                            <i class="far fa-heart"></i>
+                            <p>No saved items yet.<br>Tap ♡ on any product to save it!</p>
+                        </div>
+                        <div id="wl-recommend-section">
+                            <div class="wl-section-label">⭐ Recommended For You</div>
+                            <div class="wl-recommend-list">
+                                <a href="#shop" class="wl-rec-item" onclick="closeWishlistDropdown()">
+                                    <img src="https://www.zipeit.com/admin/docs/articles/images/unveiling-the-sweet-secrets-of-forest-honey_402.jpg" alt="বুনো মধু" class="wl-rec-img">
+                                    <div class="wl-rec-info"><div class="wl-rec-name">সুন্দরবনের বুনো মধু</div><div class="wl-rec-sub">1 kg · Most popular</div></div>
+                                    <div><div class="wl-rec-price">৳1,800</div><span class="wl-rec-badge hot">HOT</span></div>
+                                </a>
+                                <a href="#shop" class="wl-rec-item" onclick="closeWishlistDropdown()">
+                                    <img src="https://msnaturalfood.com/wp-content/uploads/2022/08/images-37.jpeg" alt="খালিশা মধু" class="wl-rec-img">
+                                    <div class="wl-rec-info"><div class="wl-rec-name">খালিশা ফুলের মধু</div><div class="wl-rec-sub">1 kg · Fan favourite</div></div>
+                                    <div><div class="wl-rec-price">৳1,550</div><span class="wl-rec-badge sale">SALE</span></div>
+                                </a>
+                                <a href="#shop" class="wl-rec-item" onclick="closeWishlistDropdown()">
+                                    <img src="https://nistha.com.bd/wp-content/uploads/2025/04/kalojira-fuler-modhu.webp" alt="কালোজিরা মধু" class="wl-rec-img">
+                                    <div class="wl-rec-info"><div class="wl-rec-name">কালোজিরা ফুলের মধু</div><div class="wl-rec-sub">1 kg · Classic taste</div></div>
+                                    <div><div class="wl-rec-price">৳1,550</div><span class="wl-rec-badge new">NEW</span></div>
+                                </a>
+                                <a href="#shop" class="wl-rec-item" onclick="closeWishlistDropdown()">
+                                    <img src="https://nistha.com.bd/wp-content/uploads/2025/04/lichu-fuler-modhu-430x430.webp" alt="লিচু মধু" class="wl-rec-img">
+                                    <div class="wl-rec-info"><div class="wl-rec-name">লিচু ফুলের মধু</div><div class="wl-rec-sub">Premium · Limited stock</div></div>
+                                    <div><div class="wl-rec-price">৳1,650</div><span class="wl-rec-badge hot">HOT</span></div>
+                                </a>
+                                <a href="#shop" class="wl-rec-item" onclick="closeWishlistDropdown()">
+                                    <img src="https://khatiana.com/wp-content/uploads/2026/03/%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%B0-%E0%A6%AB%E0%A7%81%E0%A6%B2%E0%A6%B0-%E0%A6%AE%E0%A6%A7%E0%A7%81-scaled.jpg" alt="সরিষা মধু" class="wl-rec-img">
+                                    <div class="wl-rec-info"><div class="wl-rec-name">সরিষা ফুলের মধু</div><div class="wl-rec-sub">1 kg · Aromatic</div></div>
+                                    <div><div class="wl-rec-price">৳1,450</div><span class="wl-rec-badge sale">SALE</span></div>
+                                </a>
+                                <a href="#shop" class="wl-rec-item" onclick="closeWishlistDropdown()">
+                                    <img src="https://somoyjournal.com/upload/news/1728402375.png" alt="বড়ই মধু" class="wl-rec-img">
+                                    <div class="wl-rec-info"><div class="wl-rec-name">বড়ই ফুলের মধু</div><div class="wl-rec-sub">1 kg · Sweet & floral</div></div>
+                                    <div><div class="wl-rec-price">৳1,450</div><span class="wl-rec-badge new">NEW</span></div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="wl-footer">
+                            <a href="#shop" class="wl-shop-btn" onclick="closeWishlistDropdown()">
+                                <i class="fas fa-shopping-bag mr-2"></i> Shop All Honey
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="javascript:void(0)" class="hover:text-primary transition relative" onclick="toggleCart(event)">
+                    <i class="fas fa-shopping-bag text-lg"></i>
+                    <span class="absolute -top-2 -right-2 bg-secondary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center" id="cart-badge-header">0</span>
+                </a>
+                <button class="md:hidden text-xl text-primary" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden md:block border-t border-gray-100">
+        <div class="container mx-auto px-4 py-2 flex items-center justify-between text-sm font-medium">
+            <div class="flex gap-8">
+                <a href="#shop" class="text-secondary animate-pulse">Shop</a>
+                <a href="index.html" class="hover:text-primary transition">Best Selling</a>
+                <a href="#" class="hover:text-primary transition">Reviews</a>
+                <a href="trackorder.html" class="hover:text-primary transition">Track Order</a>
+                <a href="https://api.whatsapp.com/send?phone=%2B8801818174883" class="hover:text-primary transition">Contact Us</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-headphones text-primary"></i>
+                <span>Helpline: <a href="https://api.whatsapp.com/send?phone=%2B8801818174883" class="hover:text-primary transition">+8801818-174883</a></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full z-40 border-t">
+    <div class="p-4 flex flex-col gap-3">
+        <div class="search-wrap">
+            <input type="text" id="mobile-search-input" placeholder="Search products..."
+                class="border p-2 rounded w-full pr-8 focus:outline-none focus:border-primary"
+                oninput="onSearchType(this)" onkeydown="if(event.key==='Enter'){ runSearch(); toggleMobileMenu(); }">
+            <button class="search-clear-x" id="mobile-clear" onclick="clearSearch()" title="Clear" style="right:8px;"><i class="fas fa-times"></i></button>
+        </div>
+        <button onclick="runSearch(); toggleMobileMenu();" class="bg-primary text-white py-2 rounded-full text-sm font-medium hover:bg-green-800 transition">Search</button>
+        <a href="#shop" class="block py-2 border-b">Shop</a>
+        <a href="index.html" class="block py-2 border-b">Best Selling</a>
+        <a href="#" class="block py-2 border-b">Reviews</a>
+        <a href="trackorder.html" class="block py-2 border-b">Track Order</a>
+        <a href="https://api.whatsapp.com/send?phone=%2B8801818174883" class="block py-2">Helpline</a>
+    </div>
+</div>
+
+<section class="hero-section" id="hero">
+    <div class="hero-bg">
+        <div class="hero-slide active" style="position:absolute;inset:0;opacity:1;transition:opacity 1s ease;">
+            <img src="https://scontent.fcgp3-1.fna.fbcdn.net/v/t39.30808-6/725745035_122122564269245640_701943835066721160_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x640&ctp=s1024x640&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=a2QrJI2GP2oQ7kNvwGq-SRw&_nc_oc=AdpVklEKEd0cZQToRy-0mWv9ZL94MldErlAKjNwySYu4DOJk-Yx0ZMQ_rQy4RCj-V-8&_nc_zt=23&_nc_ht=scontent.fcgp3-1.fna&_nc_gid=kn217tw8K77xcvM6AHTU0w&_nc_ss=7b2a8&oh=00_AQDQ606wx5cR2kcgV_cNqwm8g890LEYSEz7ODDaoUyf6QQ&oe=6A6824E9" alt="Honey" class="hero-img">
+        </div>
+        <div class="hero-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1s ease;">
+            <img src="https://scontent.fcgp3-1.fna.fbcdn.net/v/t39.30808-6/725605735_122122575915245640_3848136100244037315_n.jpg?stp=dst-jpg_tt6&cstp=mx1134x686&ctp=s1134x686&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=WM2O5NR3XbQQ7kNvwETpQcG&_nc_oc=AdpHORLbHYtSDK-SCMJrikyKSI_uDdVUHjRM9tzNKmWj1AOh2T3sKFriAMWiMjgPgEU&_nc_zt=23&_nc_ht=scontent.fcgp3-1.fna&_nc_gid=XKAgxGgH5tdGOGsaG3DfDw&_nc_ss=7b2a8&oh=00_AQBssynGxgCe6_E6L-U28kjX5lm6W1hREZy8736D3swPZg&oe=6A681E97" alt="Honey" class="hero-img">
+        </div>
+        <div class="hero-slide" style="position:absolute;inset:0;opacity:0;transition:opacity 1s ease;">
+            <img src="https://scontent.fcgp3-2.fna.fbcdn.net/v/t39.30808-6/726399979_122122564305245640_5283802564905995492_n.jpg?stp=dst-jpg_tt6&cstp=mx3126x1340&ctp=s3126x1340&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=bZVrEkUx1msQ7kNvwEHnW_N&_nc_oc=AdpDHxCZ4GivGCrq4bSnTafn-MiYeU0myKwE9G9vGHRpqZBowaeOtJxokFuqMXT_ZAM&_nc_zt=23&_nc_ht=scontent.fcgp3-2.fna&_nc_gid=UVYYBKDssst8EOCLJKaKjg&_nc_ss=7b2a8&oh=00_AQCKZASJ18AaFlh18K2AOmB3TXQo4LwkclQQHCRcHoaOQA&oe=6A683321" alt="Honey" class="hero-img">
+        </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
+                <span class="text-gradient-orange-green">Authentic</span>
+                <span class="text-gradient-green-white">Baazar</span>
+                <span class="text-gradient-orange-white">এখন</span>
+            </h1>
+            <h2 class="text-3xl md:text-4xl font-bold text-gradient-orange-white mb-6 drop-shadow-lg">পৌঁছে যাবে ঘরে ঘরে!</h2>
+            <p class="text-lg md:text-xl text-white mb-8 drop-shadow-md">স্বাদ ও মানের সর্বোচ্চ আস্থায় আমরা আপনার পাশে আছি।</p>
+            <a href="#shop" class="inline-block bg-primary text-white px-6 py-3 rounded-full font-medium text-lg hover:bg-green-800 transition shadow-lg hover:shadow-xl">মধু'র সমাহার দেখুন</a>
+        </div>
+    </div>
+    <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20;">
+        <button class="hero-dot" onclick="goToSlide(0)" style="width:10px;height:10px;border-radius:50%;background:white;border:none;cursor:pointer;opacity:1;transition:opacity 0.3s;padding:0;"></button>
+        <button class="hero-dot" onclick="goToSlide(1)" style="width:10px;height:10px;border-radius:50%;background:white;border:none;cursor:pointer;opacity:0.4;transition:opacity 0.3s;padding:0;"></button>
+        <button class="hero-dot" onclick="goToSlide(2)" style="width:10px;height:10px;border-radius:50%;background:white;border:none;cursor:pointer;opacity:0.4;transition:opacity 0.3s;padding:0;"></button>
+    </div>
+</section>
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots   = document.querySelectorAll('.hero-dot');
+    let slideTimer = setInterval(nextSlide, 5000);
+    function goToSlide(i) {
+        slides[currentSlide].style.opacity='0'; dots[currentSlide].style.opacity='0.4';
+        currentSlide=i;
+        slides[currentSlide].style.opacity='1'; dots[currentSlide].style.opacity='1';
+        clearInterval(slideTimer); slideTimer=setInterval(nextSlide,5000);
+    }
+    function nextSlide() { goToSlide((currentSlide+1)%slides.length); }
+</script>
+
+<!-- Marquee -->
+<div class="marquee-strip" style="--marquee-bg:#2E7D32;--marquee-fg:#FFFFFF;--marquee-accent:#FF6F00;">
+    <div class="marquee-content">
+        <div class="marquee-item"><i class="fas fa-fire marquee-icon"></i><span>সুন্দরবনের বুনো মৌমাছির মধু এখন অ্যাভেইলেবল</span><span class="marquee-discount">৳১৫০ ছাড়!</span><i class="fas fa-circle marquee-dot"></i></div>
+        <div class="marquee-item"><i class="fas fa-headphones marquee-icon"></i><span>২৪/৭ কাস্টমার সাপোর্ট</span><span class="marquee-discount">24/7 hours</span><i class="fas fa-circle marquee-dot"></i></div>
+        <div class="marquee-item"><i class="fas fa-tag marquee-icon"></i><span>প্রিমিয়াম স্বাদের মধু</span><span class="marquee-discount">25% OFF</span><i class="fas fa-circle marquee-dot"></i></div>
+        <div class="marquee-item"><i class="fas fa-leaf marquee-icon"></i><span>১০০% অর্গানিক সূর্যমুখি তেল</span><span class="marquee-discount">ন্যাচারাল</span><i class="fas fa-circle marquee-dot"></i></div>
+        <div class="marquee-item"><i class="fas fa-fire marquee-icon"></i><span>সুন্দরবনের বুনো মৌমাছির মধু এখন অ্যাভেইলেবল</span><span class="marquee-discount">৳১৫০ ছাড়!</span><i class="fas fa-circle marquee-dot"></i></div>
+        <div class="marquee-item"><i class="fas fa-headphones marquee-icon"></i><span>২৪/৭ কাস্টমার সাপোর্ট</span><span class="marquee-discount">24 hours</span><i class="fas fa-circle marquee-dot"></i></div>
+        <div class="marquee-item"><i class="fas fa-tag marquee-icon"></i><span>প্রিমিয়াম স্বাদের মধু</span><span class="marquee-discount">10% OFF</span><i class="fas fa-circle marquee-dot"></i></div>
+        <div class="marquee-item"><i class="fas fa-leaf marquee-icon"></i><span>১০০% অর্গানিক সূর্যমুখি তেল</span><span class="marquee-discount">ন্যাচারাল</span><i class="fas fa-circle marquee-dot"></i></div>
+    </div>
+</div>
+
+<!-- ══ CATEGORY BAR ══ -->
+<section class="category-bar">
+    <div class="cat-single-bar">
+        <a href="index.html" class="cat-item">
+            <img src="https://scontent.fcgp3-1.fna.fbcdn.net/v/t39.30808-6/754235250_122126355567245640_6091940713433972861_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5xJlGeHw8toQ7kNvwEwT9KJ&_nc_oc=AdprJqMSRhtyk4XUA89PmvMG34Apw4SkmHuiQLP-HxAr_hpLJrgfuQGDfSalW7zXykg&_nc_zt=23&_nc_ht=scontent.fcgp3-1.fna&_nc_gid=lBfYgHwPSPG1V2N7OIya_w&_nc_ss=7b2a8&oh=00_AQCRWG8e9IcedwBPeWYSbUIYF7nQHm5Xth67pZb7m-7wdw&oe=6A66E23A" alt="All" class="cat-img">
+            <span class="cat-name">All</span>
+        </a>
+        <a href="index.html" class="cat-item"><img src="https://png.pngtree.com/png-vector/20250423/ourmid/pngtree-delicious-ripe-mango-in-vibrant-yellow-color-png-image_16086049.png" alt="আম" class="cat-img"><span class="cat-name">আম</span></a>
+        <a href="#shop" class="cat-item"><img src="https://static.vecteezy.com/system/resources/thumbnails/036/520/701/small/ai-generated-honey-jar-clipart-design-illustration-free-png.png" alt="মধু" class="cat-img"><span class="cat-name">মধু</span></a>
+        <a href="oil.html" class="cat-item"><img src="https://png.pngtree.com/png-clipart/20220213/original/pngtree-sunflower-oil-vector-illustration-png-image_7269056.png" alt="তেল" class="cat-img"><span class="cat-name">তেল</span></a>
+        <a href="khejur.html" class="cat-item"><img src="https://png.pngtree.com/png-clipart/20250226/original/pngtree-medjool-dates-plum-fruit-khejur-in-wooden-bowl-isolated-on-transparent-png-image_20517065.png" alt="খেজুর" class="cat-img"><span class="cat-name">খেজুর</span></a>
+        <a href="ghee.html" class="cat-item"><img src="https://static.vecteezy.com/system/resources/thumbnails/041/305/497/small/ai-generated-jar-on-a-blank-canvas-providing-creative-space-for-customization-free-png.png" alt="ঘি" class="cat-img"><span class="cat-name">ঘি</span></a>
+    </div>
+</section>
+
+<!-- Cart sidebar -->
+<div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+    <div class="p-4 border-b flex items-center justify-between bg-gray-50">
+        <h2 class="text-xl font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-shopping-basket text-primary"></i> Your Cart
+            <span class="bg-primary text-white text-xs px-2 py-0.5 rounded-full" id="cart-count-sidebar">0</span>
+        </h2>
+        <button onclick="toggleCart()" class="text-gray-400 hover:text-red-500 text-xl w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <div id="cart-empty" class="text-center py-10">
+            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300 text-3xl"><i class="fas fa-shopping-bag"></i></div>
+            <h3 class="text-lg font-semibold text-gray-700">Your cart is empty</h3>
+            <p class="text-sm text-gray-400 mt-1">Add items to start shopping</p>
+            <button onclick="toggleCart()" class="mt-4 px-6 py-2 bg-primary text-white rounded-full text-sm font-medium hover:bg-green-800 transition">Continue Shopping</button>
+        </div>
+    </div>
+    <div id="cart-footer" class="p-4 border-t bg-gray-50 hidden">
+        <div class="flex justify-between items-center mb-2"><span class="text-gray-500">Subtotal</span><span class="text-dark font-bold text-lg">৳<span id="cart-subtotal">0</span></span></div>
+        <div class="flex justify-between items-center mb-4 pt-2 border-t"><span class="text-dark font-bold text-lg">Total</span><span class="text-primary font-bold text-2xl">৳<span id="cart-total">0</span></span></div>
+        <a href="checkout.html" onclick="proceedToCheckout(event)" class="block w-full bg-primary text-white text-center py-3 rounded-xl font-bold text-lg hover:bg-green-800 transition shadow-lg">Proceed to Checkout</a>
+        <button onclick="toggleCart()" class="block w-full mt-3 text-center text-gray-500 text-sm hover:underline">Continue Shopping</button>
+    </div>
+</div>
+<div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+<!-- Search results banner -->
+<div id="search-results-banner">
+    <i class="fas fa-search"></i>
+    <span id="search-results-text"></span>
+    <button onclick="clearSearch()" class="ml-auto text-green-700 font-semibold hover:underline text-sm flex items-center gap-1">
+        <i class="fas fa-times-circle"></i> Clear
+    </button>
+</div>
+
+<!-- ══════════════ SHOP ══════════════ -->
+<section id="shop" class="py-16 bg-light">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="products-grid">
+
+            <!-- No results placeholder -->
+            <div id="no-results-msg">
+                <i class="fas fa-search text-5xl mb-4 block"></i>
+                <p class="text-xl font-semibold" id="no-results-text">No products found</p>
+                <button onclick="clearSearch()" class="mt-4 px-5 py-2 bg-primary text-white rounded-full text-sm font-medium hover:bg-green-800 transition">Show All Products</button>
+            </div>
+
+
+                <div>
+                    
+                        <p data-v-ec6f6358="" class="empty">No products available yet.</p>
+                
+                </div>
+
+        <!-- Trust badges -->
+        <div class="mt-10 flex gap-6 grayscale opacity-70">
+            <div class="flex items-center gap-2"><i class="fab fa-cc-visa text-3xl"></i></div>
+            <div class="flex items-center gap-2"><i class="fab fa-cc-mastercard text-3xl"></i></div>
+            <div class="font-bold text-xl text-gray-400">bKash</div>
+            <div class="font-bold text-xl text-gray-400">Nagad</div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white pt-16 pb-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold"><span class="text-primary">Authentic</span><span class="text-secondary">Baazar</span></h2>
+                <p class="text-gray-400 text-sm leading-relaxed">স্বাদ ও মানের সর্বোচ্চ আস্থায় আমরা আপনার পাশে আছি।</p>
+                <div class="flex items-center gap-4">
+                    <a href="https://www.facebook.com/shop.aamerbazar" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-500 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://api.whatsapp.com/send?phone=%2B8801818174883" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-green-500 hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-6 text-white">Company</h3>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">About Us</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">Careers</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">Our Team</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">Policies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-6 text-white">Support</h3>
+                <ul class="space-y-3">
+                    <li><a href="https://api.whatsapp.com/send?phone=%2B8801818174883" class="text-gray-400 hover:text-primary transition text-sm">Help Center</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">Returns &amp; Refunds</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">Shipping Info</a></li>
+                    <li><a href="trackorder.html" class="text-gray-400 hover:text-primary transition text-sm">Track Order</a></li>
+                    <li><a href="https://api.whatsapp.com/send?phone=%2B8801818174883" class="text-gray-400 hover:text-primary transition text-sm">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-6 text-white">Quick Links</h3>
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="text-gray-400 hover:text-primary transition text-sm">Home</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">All Products</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">New Arrivals</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-primary transition text-sm">Discounts</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <p class="text-gray-500">&copy; 2026 Authentic Baazar. All rights reserved.</p>
+            <p class="text-gray-500">Developed by <span class="text-white font-semibold">Engr. Md Mantaka Sadman</span></p>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* SEARCH */
+function onSearchType(input) {
+    const val = input.value;
+    document.getElementById('search-input').value = val;
+    document.getElementById('mobile-search-input').value = val;
+    const show = val.trim().length > 0;
+    document.getElementById('desktop-clear').classList.toggle('show', show);
+    document.getElementById('mobile-clear').classList.toggle('show', show);
+}
+function runSearch() {
+    const query = document.getElementById('search-input').value.trim().toLowerCase();
+    const banner = document.getElementById('search-results-banner');
+    const resText = document.getElementById('search-results-text');
+    const noMsg = document.getElementById('no-results-msg');
+    const noText = document.getElementById('no-results-text');
+    const cards = document.querySelectorAll('.product-card-wrapper');
+    if (!query) { clearSearch(); return; }
+    let hits = 0;
+    cards.forEach(card => {
+        const name = (card.dataset.name || '').toLowerCase();
+        const match = name.includes(query);
+        card.classList.toggle('hidden-card', !match);
+        if (match) hits++;
+    });
+    banner.classList.add('active');
+    if (hits > 0) {
+        resText.textContent = hits + ' result' + (hits !== 1 ? 's' : '') + ' for "' + document.getElementById('search-input').value.trim() + '"';
+        noMsg.classList.remove('active');
+    } else {
+        resText.textContent = 'No results for "' + document.getElementById('search-input').value.trim() + '"';
+        noText.textContent = 'No products found for "' + document.getElementById('search-input').value.trim() + '"';
+        noMsg.classList.add('active');
+    }
+    document.getElementById('shop').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function clearSearch() {
+    document.getElementById('search-input').value = '';
+    document.getElementById('mobile-search-input').value = '';
+    document.getElementById('desktop-clear').classList.remove('show');
+    document.getElementById('mobile-clear').classList.remove('show');
+    document.querySelectorAll('.product-card-wrapper').forEach(c => c.classList.remove('hidden-card'));
+    document.getElementById('search-results-banner').classList.remove('active');
+    document.getElementById('no-results-msg').classList.remove('active');
+}
+
+/* WISHLIST */
+const productPageMap = {
+    beehoney:'honey.html', khalshiflowerhoney:'honey.html', kalojirahoney:'honey.html',
+    lichuflowerhoney:'honey.html', shorishahoney:'honey.html', boroiflowerhoney:'honey.html'
+};
+let wishlist = JSON.parse(localStorage.getItem('aamerbazarWishlist')) || [];
+let wishlistDropdownOpen = false;
+
+function toggleWishlistDropdown(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    wishlistDropdownOpen = !wishlistDropdownOpen;
+    const dropdown = document.getElementById('wishlist-dropdown');
+    const heartIcon = document.getElementById('heart-icon');
+    if (wishlistDropdownOpen) {
+        renderWishlistDropdown();
+        dropdown.classList.add('open');
+        heartIcon.className = 'fas fa-heart text-lg text-red-500';
+    } else { closeWishlistDropdown(); }
+}
+function closeWishlistDropdown() {
+    wishlistDropdownOpen = false;
+    document.getElementById('wishlist-dropdown').classList.remove('open');
+    const count = wishlist.length;
+    document.getElementById('heart-icon').className = count > 0 ? 'fas fa-heart text-lg text-red-400' : 'far fa-heart text-lg';
+}
+document.addEventListener('click', function(e) {
+    const wrapper = document.getElementById('wishlist-wrapper');
+    if (wishlistDropdownOpen && wrapper && !wrapper.contains(e.target)) closeWishlistDropdown();
+});
+function renderWishlistDropdown() {
+    const savedSection = document.getElementById('wl-saved-section');
+    const savedList = document.getElementById('wl-saved-list');
+    const emptyState = document.getElementById('wl-empty-state');
+    const recommendSection = document.getElementById('wl-recommend-section');
+    const headerCount = document.getElementById('wl-header-count');
+    headerCount.textContent = wishlist.length;
+    if (wishlist.length === 0) {
+        savedSection.style.display = 'none'; emptyState.style.display = 'block'; recommendSection.style.display = 'block';
+    } else {
+        savedSection.style.display = 'block'; emptyState.style.display = 'none'; recommendSection.style.display = 'none';
+        savedList.innerHTML = '';
+        wishlist.forEach(item => {
+            const page = productPageMap[item.id] || 'honey.html';
+            savedList.insertAdjacentHTML('beforeend', `
+                <div class="wl-saved-item">
+                    <a href="${page}#shop" style="display:flex;align-items:center;gap:10px;flex:1;text-decoration:none;">
+                        <img src="${item.image}" alt="${item.name}" class="wl-saved-img">
+                        <span class="wl-saved-name" style="color:#374151;">${item.name}</span>
+                    </a>
+                    <button class="wl-saved-remove" onclick="removeFromWishlist('${item.id}',event)" title="Remove"><i class="fas fa-times"></i></button>
+                </div>`);
+        });
+    }
+    updateWishlistBadge();
+}
+function updateWishlistBadge() {
+    const badge = document.getElementById('wishlist-badge');
+    const heartIcon = document.getElementById('heart-icon');
+    const count = wishlist.length;
+    if (count > 0) {
+        badge.textContent = count; badge.classList.remove('hidden'); badge.classList.add('flex');
+        if (!wishlistDropdownOpen) heartIcon.className = 'fas fa-heart text-lg text-red-400';
+    } else {
+        badge.classList.add('hidden'); badge.classList.remove('flex');
+        if (!wishlistDropdownOpen) heartIcon.className = 'far fa-heart text-lg';
+    }
+    const hc = document.getElementById('wl-header-count'); if (hc) hc.textContent = count;
+}
+function toggleProductWishlist(productId, productName, productImage, e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const btn = document.getElementById('heart-' + productId);
+    const existing = wishlist.findIndex(i => i.id === productId);
+    if (existing >= 0) {
+        wishlist.splice(existing, 1);
+        if (btn) { btn.classList.remove('wishlisted'); btn.classList.add('pop'); setTimeout(() => btn.classList.remove('pop'), 350); }
+        showNotification(productName + ' removed from wishlist');
+    } else {
+        wishlist.push({ id: productId, name: productName, image: productImage });
+        if (btn) { btn.classList.add('wishlisted', 'pop'); setTimeout(() => btn.classList.remove('pop'), 350); }
+        showNotification('❤️ ' + productName + ' saved to wishlist!');
+    }
+    localStorage.setItem('aamerbazarWishlist', JSON.stringify(wishlist));
+    updateWishlistBadge();
+    if (wishlistDropdownOpen) renderWishlistDropdown();
+}
+function removeFromWishlist(productId, e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    wishlist = wishlist.filter(i => i.id !== productId);
+    localStorage.setItem('aamerbazarWishlist', JSON.stringify(wishlist));
+    const btn = document.getElementById('heart-' + productId); if (btn) btn.classList.remove('wishlisted');
+    updateWishlistBadge(); renderWishlistDropdown();
+}
+function clearWishlist() {
+    wishlist = [];
+    localStorage.setItem('aamerbazarWishlist', JSON.stringify(wishlist));
+    document.querySelectorAll('.card-heart-btn').forEach(btn => btn.classList.remove('wishlisted'));
+    updateWishlistBadge(); renderWishlistDropdown();
+}
+function initWishlistState() {
+    wishlist.forEach(item => { const btn = document.getElementById('heart-' + item.id); if (btn) btn.classList.add('wishlisted'); });
+    updateWishlistBadge();
+}
+
+/* CART */
+let cart = JSON.parse(localStorage.getItem('aamerbazarCart')) || [];
+const products = {
+    beehoney:           { id:'beehoney',           name:'সুন্দরবনের বুনো মধু',          image:'https://www.zipeit.com/admin/docs/articles/images/unveiling-the-sweet-secrets-of-forest-honey_402.jpg' },
+    khalshiflowerhoney: { id:'khalshiflowerhoney', name:'সুন্দরবনের খালিশা ফুলের মধু', image:'https://msnaturalfood.com/wp-content/uploads/2022/08/images-37.jpeg' },
+    kalojirahoney:      { id:'kalojirahoney',      name:'কালোজিরা ফুলের মধু',           image:'https://nistha.com.bd/wp-content/uploads/2025/04/kalojira-fuler-modhu.webp' },
+    lichuflowerhoney:   { id:'lichuflowerhoney',   name:'লিচু ফুলের মধু',               image:'https://nistha.com.bd/wp-content/uploads/2025/04/lichu-fuler-modhu-430x430.webp' },
+    shorishahoney:      { id:'shorishahoney',      name:'সরিষা ফুলের মধু',              image:'https://khatiana.com/wp-content/uploads/2026/03/%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%B0-%E0%A6%AB%E0%A7%81%E0%A6%B2%E0%A6%B0-%E0%A6%AE%E0%A6%A7%E0%A7%81-scaled.jpg' },
+    boroiflowerhoney:   { id:'boroiflowerhoney',   name:'বড়ই ফুলের মধু',                image:'https://somoyjournal.com/upload/news/1728402375.png' }
+};
+let productVariants = {
+    beehoney:           { variant:'500g', price:950,  originalPrice:1050 },
+    khalshiflowerhoney: { variant:'500g', price:800,  originalPrice:880  },
+    kalojirahoney:      { variant:'500g', price:800,  originalPrice:880  },
+    lichuflowerhoney:   { variant:'500g', price:850,  originalPrice:960  },
+    shorishahoney:      { variant:'500g', price:750,  originalPrice:900  },
+    boroiflowerhoney:   { variant:'500g', price:750,  originalPrice:920  }
+};
+
+function toggleCart(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (wishlistDropdownOpen) closeWishlistDropdown();
+    const sidebar = document.getElementById('cart-sidebar');
+    const overlay = document.getElementById('cart-overlay');
+    sidebar.classList.toggle('translate-x-full');
+    if (sidebar.classList.contains('translate-x-full')) {
+        overlay.classList.add('opacity-0'); setTimeout(() => overlay.classList.add('hidden'), 300);
+    } else {
+        overlay.classList.remove('hidden'); setTimeout(() => overlay.classList.remove('opacity-0'), 10); renderCart();
+    }
+}
+function updateProductPrice(productId, element) {
+    const radio = element.closest('.variant-option').querySelector('input[type="radio"]');
+    if (!radio) return;
+    const price = parseInt(radio.dataset.price), original = parseInt(radio.dataset.original), variant = radio.value;
+    const hi = document.getElementById('selected-variant-' + productId); if (hi) hi.value = variant+'|'+price+'|'+original;
+    const pe = document.getElementById('price-' + productId), oe = document.getElementById('original-' + productId);
+    if (pe) pe.textContent = '৳' + price.toLocaleString();
+    if (oe) oe.textContent = '৳' + original.toLocaleString();
+    productVariants[productId] = { variant, price, originalPrice: original };
+}
+function addToCartVariant(productId) {
+    const product = products[productId], vd = productVariants[productId];
+    if (!product || !vd) return;
+    const cid = productId + '-' + vd.variant;
+    const existing = cart.find(i => i.cartItemId === cid);
+    if (existing) { existing.quantity++; } else { cart.push({ cartItemId:cid, id:product.id, name:product.name, variant:vd.variant, price:vd.price, originalPrice:vd.originalPrice, image:product.image, quantity:1 }); }
+    saveCart();
+    showNotification(product.name + ' (' + vd.variant + ') added to cart!');
+    const sidebar = document.getElementById('cart-sidebar');
+    if (sidebar.classList.contains('translate-x-full')) toggleCart();
+}
+function removeFromCart(cid) { cart = cart.filter(i => i.cartItemId !== cid); saveCart(); }
+function updateQuantity(cid, change) {
+    const item = cart.find(i => i.cartItemId === cid); if (!item) return;
+    item.quantity += change;
+    if (item.quantity <= 0) removeFromCart(cid); else saveCart();
+}
+function saveCart() { localStorage.setItem('aamerbazarCart', JSON.stringify(cart)); renderCart(); updateCartBadge(); }
+function updateCartBadge() {
+    const total = cart.reduce((s, i) => s + i.quantity, 0);
+    const hb = document.getElementById('cart-badge-header'); if (hb) hb.textContent = total;
+    const cs = document.getElementById('cart-count-sidebar'); if (cs) cs.textContent = total;
+}
+function renderCart() {
+    const container = document.getElementById('cart-items'); if (!container) return;
+    container.querySelectorAll('.cart-item-row').forEach(el => el.remove());
+    const empty = document.getElementById('cart-empty'), footer = document.getElementById('cart-footer');
+    const subtotalEl = document.getElementById('cart-subtotal'), totalEl = document.getElementById('cart-total');
+    if (cart.length === 0) { if (empty) empty.style.display='block'; if (footer) footer.classList.add('hidden'); return; }
+    if (empty) empty.style.display='none'; if (footer) footer.classList.remove('hidden');
+    let sub = 0;
+    cart.forEach(item => {
+        sub += item.price * item.quantity;
+        container.insertAdjacentHTML('beforeend', `
+            <div class="cart-item-row flex gap-4 border-b pb-4">
+                <div class="w-20 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0"><img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover"></div>
+                <div class="flex-1">
+                    <h4 class="font-semibold text-dark text-sm">${item.name}</h4>
+                    <p class="text-xs text-gray-400">${item.variant}</p>
+                    <p class="text-primary font-bold mt-1">৳${(item.price * item.quantity).toLocaleString()}</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center border rounded-lg">
+                            <button onclick="updateQuantity('${item.cartItemId}',-1)" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary">-</button>
+                            <span class="w-8 text-center text-sm font-medium">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.cartItemId}',1)" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary">+</button>
+                        </div>
+                        <button onclick="removeFromCart('${item.cartItemId}')" class="text-gray-400 hover:text-red-500"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>`);
+    });
+    if (subtotalEl) subtotalEl.textContent = sub.toLocaleString();
+    if (totalEl) totalEl.textContent = sub.toLocaleString();
+}
+function proceedToCheckout(e) {
+    if (e) e.preventDefault();
+    if (cart.length === 0) { showNotification('Your cart is empty! Add items first.'); return; }
+    window.location.href = 'checkout.html';
+}
+function showNotification(msg) {
+    document.querySelectorAll('.cart-notification').forEach(n => n.remove());
+    const n = document.createElement('div');
+    n.className = 'cart-notification fixed bottom-4 right-4 bg-primary text-white px-6 py-3 rounded-xl shadow-lg z-50 transform translate-y-20 opacity-0 transition-all duration-300';
+    n.innerHTML = '<i class="fas fa-check-circle mr-2"></i>' + msg;
+    document.body.appendChild(n);
+    setTimeout(() => n.classList.remove('translate-y-20','opacity-0'), 100);
+    setTimeout(() => { n.classList.add('translate-y-20','opacity-0'); setTimeout(() => n.remove(), 300); }, 3000);
+}
+function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderCart(); updateCartBadge(); initWishlistState();
+});
+</script>
+</body>
+</html>
